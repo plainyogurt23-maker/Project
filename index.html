@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>보홀 프리미엄 가족여행 6박 7일</title>
+
+  <style>
+    :root {
+      --deep: #092b36;
+      --navy: #0d3b4c;
+      --teal: #0f766e;
+      --mint: #dff7ef;
+      --sand: #f7efe2;
+      --gold: #d4a83f;
+      --white: #ffffff;
+      --gray: #667085;
+      --line: rgba(255,255,255,.18);
+      --shadow: 0 24px 60px rgba(0,0,0,.18);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #12212b;
+      background: #fbfaf7;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .hero {
+      min-height: 94vh;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(120deg, rgba(9,43,54,.88), rgba(15,118,110,.45)),
+        url("https://source.unsplash.com/2200x1400/?bohol,panglao,philippines,beach") center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 230px;
+      background: linear-gradient(0deg, #fbfaf7, transparent);
+    }
+
+    .nav {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 6vw;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #fff3b0);
+      color: var(--deep);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      opacity: .92;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 4;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12vh 6vw 18vh;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(255,255,255,.14);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 86px);
+      line-height: .98;
+      margin: 0 0 24px;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 19px;
+      opacity: .96;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,.3);
+      background: white;
+      color: var(--deep);
+      cursor: pointer;
+    }
+
+    .btn.ghost {
+      background: rgba(255,255,255,.1);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.14);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(22px);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .quick {
+      background: rgba(255,255,255,.12);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .quick b {
+      display: block;
+      font-size: 22px;
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 86px 6vw;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+      margin: 0;
+      color: var(--deep);
+    }
+
+    .section-title p {
+      max-width: 520px;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #edf0ee;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(17,24,39,.06);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      background: #e5e7eb;
+    }
+
+    .card-body { padding: 22px; }
+
+    .tag {
+      display: inline-flex;
+      background: var(--mint);
+      color: var(--teal);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.035em;
+    }
+
+    .card p {
+      color: var(--gray);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .feature {
+      background: var(--deep);
+      color: white;
+      border-radius: 34px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 34px;
+      overflow: hidden;
+    }
+
+    .feature h2 {
+      color: white;
+      font-size: clamp(32px, 5vw, 52px);
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+
+    .feature p { color: rgba(255,255,255,.78); }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .route-step {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .route-step span {
+      display: block;
+      color: var(--gold);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      background: white;
+      border: 1px solid #edf0ee;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .day-num {
+      background: var(--sand);
+      color: var(--deep);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 24px;
+      min-height: 88px;
+    }
+
+    .day h3 { margin: 0 0 8px; }
+    .day p { margin: 0; color: var(--gray); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(17,24,39,.06);
+    }
+
+    th, td {
+      padding: 16px;
+      border-bottom: 1px solid #edf0ee;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--deep);
+      color: white;
+      font-size: 14px;
+    }
+
+    td:last-child, th:last-child { text-align: right; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 1 / .78;
+      background: #e5e7eb;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease;
+    }
+
+    .photo:hover img { transform: scale(1.06); }
+
+    .photo small {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(0,0,0,.45);
+      color: white;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      backdrop-filter: blur(8px);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .video {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(17,24,39,.06);
+      border: 1px solid #edf0ee;
+    }
+
+    .video iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+    }
+
+    .video div { padding: 18px; }
+
+    .notice {
+      background: #fff8e7;
+      border: 1px solid #ffe2a8;
+      color: #684800;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .footer {
+      background: var(--deep);
+      color: white;
+      padding: 48px 6vw;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 8px 0 0;
+      color: rgba(255,255,255,.68);
+    }
+
+    @media (max-width: 980px) {
+      .hero-inner, .feature { grid-template-columns: 1fr; }
+      .cards, .video-grid { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .route { grid-template-columns: 1fr 1fr; }
+      .section-title { display: block; }
+      .section-title p { margin-top: 12px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .cards, .video-grid, .gallery, .route { grid-template-columns: 1fr; }
+      .day { grid-template-columns: 1fr; }
+      th, td { font-size: 13px; padding: 12px; }
+      .hero-card { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>BOHOL FAMILY LUXE</div>
+      </div>
+      <div class="nav-links">
+        <a href="#resorts">숙박</a>
+        <a href="#activities">액티비티</a>
+        <a href="#itinerary">일정</a>
+        <a href="#budget">예상경비</a>
+        <a href="#gallery">사진·영상</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">2026 Premium Family Travel · Panglao & Bohol</div>
+        <h1>보홀 6박 7일<br>프리미엄 가족여행</h1>
+        <p>
+          인천 직항으로 가볍게 출발해 알로나 비치, 발리카삭 스노클링, 초콜릿 힐,
+          로복강, 타르시어 생태 체험까지 한 번에 담은 4인 가족 맞춤형 여행 페이지입니다.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#itinerary">6박 7일 일정 보기</a>
+          <a class="btn ghost" href="#gallery">실제 사진 갤러리</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>추천 콘셉트</h3>
+        <p>
+          고급 리조트 6박 + 핵심 액티비티 3회 + 하루 휴식형 일정.
+          어린이 동반 가족도 무리 없는 이동 동선으로 설계했습니다.
+        </p>
+        <div class="quick-grid">
+          <div class="quick"><b>6N7D</b>가족 일정</div>
+          <div class="quick"><b>4인</b>부모 2 + 자녀 2</div>
+          <div class="quick"><b>TAG</b>보홀 팡라오 공항</div>
+          <div class="quick"><b>Luxury</b>해변 리조트</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="overview">
+    <div class="section-title">
+      <h2>왜 지금 보홀인가</h2>
+      <p>
+        보홀은 자연, 해양, 휴양, 생태 체험이 모두 가능한 필리핀 대표 가족 휴양지입니다.
+        팡라오를 거점으로 움직이면 공항·호텔·해변·섬투어 동선이 짧아집니다.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?chocolate-hills,bohol" alt="Chocolate Hills">
+        <div class="card-body">
+          <span class="tag">LANDMARK</span>
+          <h3>초콜릿 힐</h3>
+          <p>건기에는 갈색, 우기에는 초록빛으로 변하는 보홀 대표 경관. 가족 사진 명소로 가장 추천합니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?panglao,bohol,beach" alt="Panglao Beach">
+        <div class="card-body">
+          <span class="tag">BEACH</span>
+          <h3>팡라오 & 알로나 비치</h3>
+          <p>리조트, 레스토랑, 마사지, 섬투어 출발지가 모여 있어 가족 여행 베이스캠프로 적합합니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?balicasag,island,snorkeling" alt="Balicasag snorkeling">
+        <div class="card-body">
+          <span class="tag">MARINE</span>
+          <h3>발리카삭 스노클링</h3>
+          <p>돌고래 워칭, 거북이 포인트, 산호초 스노클링을 하루에 즐기는 보홀 최고 인기 해양 액티비티입니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="resorts">
+    <div class="section-title">
+      <h2>최고 시설 숙박 추천</h2>
+      <p>
+        4인 가족 기준으로 수영장, 해변 접근성, 조식, 객실 크기, 공항 이동성을 우선했습니다.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?alona,beach,resort,panglao" alt="Henann Alona style resort">
+        <div class="card-body">
+          <span class="tag">1순위 · 가족형</span>
+          <h3>Henann Resort Alona Beach</h3>
+          <p>
+            알로나 비치 중심. 400개 객실, 3개 수영장, 120m 해변, 스파·피트니스·레스토랑.
+            Family Room은 4인 조식 포함 구조라 가족 여행 판매 페이지에 가장 적합합니다.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?panglao,luxury,resort,pool" alt="Henann Premier Coast style">
+        <div class="card-body">
+          <span class="tag">신규 · 프리미엄</span>
+          <h3>Henann Premier Coast Resort</h3>
+          <p>
+            알로나 비치 해변 라인의 신규 고급 리조트. 풀 액세스 객실, 비치뷰 스위트,
+            가족룸, 스카이풀 콘셉트로 고급 패키지용 메인 숙소로 좋습니다.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?bohol,luxury,resort,beachfront" alt="Bellevue Bohol style">
+        <div class="card-body">
+          <span class="tag">조용한 휴양</span>
+          <h3>The Bellevue Resort Bohol</h3>
+          <p>
+            돌호 비치 쪽의 조용한 5성급 리조트. 가족 휴양, 인피니티풀, 비치 산책,
+            복잡하지 않은 분위기를 원하는 고객에게 추천합니다.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="notice">
+      실제 객실 가능 여부와 요금은 시즌, 항공 도착 시간, 자녀 나이에 따라 달라집니다.
+      판매용 페이지에서는 “견적 요청” 버튼을 붙여 상담형으로 운영하는 것을 권장합니다.
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="section-title">
+      <h2>가장 추천하는 액티비티</h2>
+      <p>
+        가족 만족도와 보홀다운 경험을 기준으로 ①발리카삭 섬투어 ②초콜릿 힐 내륙투어 ③로복강 크루즈를 핵심으로 구성했습니다.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?dolphin,watching,bohol" alt="Dolphin watching">
+        <div class="card-body">
+          <span class="tag">강력 추천</span>
+          <h3>발리카삭 + 돌고래 + 거북이 스노클링</h3>
+          <p>새벽 출발. 돌고래 워칭, 발리카삭 스노클링, 버진아일랜드 샌드바 코스로 구성하면 보홀의 바다를 가장 잘 보여줍니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?bohol,tarsier" alt="Tarsier Bohol">
+        <div class="card-body">
+          <span class="tag">생태·자연</span>
+          <h3>초콜릿 힐 + 타르시어 + 맨메이드 포레스트</h3>
+          <p>보홀을 처음 방문하는 고객에게 필수. 어린이 교육형 콘텐츠와 가족 사진 포인트가 많습니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://source.unsplash.com/1200x900/?loboc,river,bohol" alt="Loboc River">
+        <div class="card-body">
+          <span class="tag">힐링</span>
+          <h3>로복강 런치 크루즈</h3>
+          <p>강 위에서 식사와 공연, 열대림 풍경을 함께 즐기는 일정. 내륙투어와 묶으면 효율적입니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="route">
+    <div class="feature">
+      <div>
+        <h2>광명 → 인천공항 → 보홀 최선 동선</h2>
+        <p>
+          가족 4인, 캐리어 동반 기준 최선안은 자택/광명 시내에서 광명역으로 이동 후
+          6770 KTX 공항리무진을 이용하는 방식입니다.
+        </p>
+      </div>
+
+      <div>
+        <div class="route">
+          <div class="route-step">
+            <span>01</span>
+            광명 자택/시내<br>택시 또는 차량 이동
+          </div>
+          <div class="route-step">
+            <span>02</span>
+            광명역 4번 출구<br>6770 공항리무진 탑승
+          </div>
+          <div class="route-step">
+            <span>03</span>
+            인천공항 T1/T2<br>항공사 터미널 확인
+          </div>
+          <div class="route-step">
+            <span>04</span>
+            ICN → TAG<br>직항 약 4시간 45분
+          </div>
+          <div class="route-step">
+            <span>05</span>
+            보홀공항 → 호텔<br>전용 밴 10~30분
+          </div>
+        </div>
+
+        <div class="notice">
+          국제선은 성수기·가족 동반 기준 출발 3시간 전 공항 도착을 권장합니다.
+          보홀 팡라오 공항 도착 후 알로나 비치 리조트까지는 보통 차량으로 짧은 편이나,
+          호텔 위치와 교통 상황에 따라 달라집니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="itinerary">
+    <div class="section-title">
+      <h2>4인 가족 6박 7일 추천 일정</h2>
+      <p>무리한 투어를 줄이고, 해양 액티비티 다음 날은 휴식 시간을 확보한 가족 친화 일정입니다.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="day">
+        <div class="day-num">D1</div>
+        <div>
+          <h3>광명 출발 · 인천공항 · 보홀 도착 · 리조트 체크인</h3>
+          <p>광명역 6770 리무진 → 인천공항 → 보홀 팡라오 공항 → 호텔 픽업. 저녁은 알로나 비치 산책과 가벼운 현지식.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-num">D2</div>
+        <div>
+          <h3>리조트 적응 · 알로나 비치 · 수영장 데이</h3>
+          <p>오전 조식 후 리조트 수영장. 오후에는 알로나 비치 카페, 마사지, 선셋 디너. 아이들 컨디션 회복일.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-num">D3</div>
+        <div>
+          <h3>발리카삭 섬투어 · 돌고래 워칭 · 거북이 스노클링</h3>
+          <p>이른 아침 출발. 돌고래 포인트, 발리카삭 해양보호구역, 버진아일랜드 샌드바. 오후 리조트 복귀 후 휴식.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-num">D4</div>
+        <div>
+          <h3>초콜릿 힐 · 타르시어 · 맨메이드 포레스트 · 로복강 크루즈</h3>
+          <p>전용차량으로 내륙 핵심 명소 투어. 로복강 런치 크루즈 포함. 선택 옵션으로 ATV 체험 가능.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-num">D5</div>
+        <div>
+          <h3>리조트 자유일 · 스파 · 키즈 프렌들리 휴식</h3>
+          <p>오전 자유 수영, 오후 스파 또는 카페 투어. 부모는 휴식, 아이들은 수영장 중심으로 여유롭게 운영.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-num">D6</div>
+        <div>
+          <h3>나팔링 정어리런 또는 반딧불 투어 선택</h3>
+          <p>활동형 가족은 나팔링 스노클링, 조용한 가족은 아바탄/로복 반딧불 투어 추천. 마지막 밤은 해변 디너.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-num">D7</div>
+        <div>
+          <h3>체크아웃 · 보홀공항 · 인천공항 · 광명 귀가</h3>
+          <p>호텔 픽업 → 보홀공항 → 인천공항 도착 → 6770 또는 자가/택시로 광명 귀가.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <div class="section-title">
+      <h2>예상 여행 경비</h2>
+      <p>
+        4인 가족, 고급 리조트 6박, 직항 왕복, 전용차량 일부 포함 기준의 상담용 예산표입니다.
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>내용</th>
+          <th>예상 금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>항공권</td>
+          <td>인천 ↔ 보홀 팡라오 직항, 위탁수하물 포함 가정</td>
+          <td>₩1,600,000 ~ ₩3,200,000</td>
+        </tr>
+        <tr>
+          <td>숙박</td>
+          <td>고급 리조트 6박, 4인 가족룸 또는 커넥팅룸</td>
+          <td>₩1,800,000 ~ ₩4,500,000</td>
+        </tr>
+        <tr>
+          <td>공항·현지 이동</td>
+          <td>광명↔인천공항, 보홀공항↔호텔, 투어 차량</td>
+          <td>₩350,000 ~ ₩750,000</td>
+        </tr>
+        <tr>
+          <td>액티비티</td>
+          <td>발리카삭 섬투어, 내륙투어, 로복강, 선택 체험</td>
+          <td>₩800,000 ~ ₩1,600,000</td>
+        </tr>
+        <tr>
+          <td>식비</td>
+          <td>조식 포함 가정, 점심·저녁·간식 7일</td>
+          <td>₩900,000 ~ ₩1,800,000</td>
+        </tr>
+        <tr>
+          <td>마사지·쇼핑·예비비</td>
+          <td>스파, 기념품, 팁, 비상비</td>
+          <td>₩500,000 ~ ₩1,200,000</td>
+        </tr>
+        <tr>
+          <td><b>총 예상</b></td>
+          <td><b>성수기/객실 등급에 따라 변동</b></td>
+          <td><b>₩5,950,000 ~ ₩13,050,000</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="notice">
+      원화·페소 환율, 항공권 특가, 리조트 프로모션, 자녀 나이, 방 개수에 따라 실제 견적은 크게 달라집니다.
+      판매 페이지에서는 “기본형 / 프리미엄 / 럭셔리” 3단가로 운영하는 것이 좋습니다.
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-title">
+      <h2>보홀 실제 사진 갤러리</h2>
+      <p>
+        페이지 로드 시 Wikimedia Commons의 보홀 관련 실제 사진을 Apps Script가 불러옵니다.
+        실패 시에는 외부 이미지 검색 기반의 예비 이미지가 표시됩니다.
+      </p>
+    </div>
+
+    <div id="photoGallery" class="gallery">
+      <div class="photo"><img src="https://source.unsplash.com/900x700/?bohol,chocolate-hills" alt=""><small>Chocolate Hills</small></div>
+      <div class="photo"><img src="https://source.unsplash.com/900x700/?panglao,bohol,beach" alt=""><small>Panglao Beach</small></div>
+      <div class="photo"><img src="https://source.unsplash.com/900x700/?loboc,river,bohol" alt=""><small>Loboc River</small></div>
+      <div class="photo"><img src="https://source.unsplash.com/900x700/?balicasag,island" alt=""><small>Balicasag Island</small></div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="section-title">
+      <h2>보홀 홍보 영상</h2>
+      <p>초콜릿 힐, 알로나 비치, 발리카삭, 보홀 여행 가이드 영상을 페이지 안에서 바로 볼 수 있도록 구성했습니다.</p>
+    </div>
+
+    <div class="video-grid">
+      <article class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/3IdywB-J9wo"
+          title="Bohol Philippines Travel Guide 2026"
+          allowfullscreen></iframe>
+        <div>
+          <b>2026 보홀 여행 가이드</b>
+          <p>보홀 전체 여행 감각을 빠르게 보여주는 소개 영상.</p>
+        </div>
+      </article>
+
+      <article class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/PBcmZ4TRrxk"
+          title="Chocolate Hills, Tarsier, Balicasag"
+          allowfullscreen></iframe>
+        <div>
+          <b>초콜릿 힐 · 타르시어 · 발리카삭</b>
+          <p>핵심 관광지와 해양 액티비티를 한 번에 확인.</p>
+        </div>
+      </article>
+
+      <article class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/ljN_8N8iDU8"
+          title="Panglao Bohol Alona Beach Guide"
+          allowfullscreen></iframe>
+        <div>
+          <b>팡라오 · 알로나 비치 가이드</b>
+          <p>숙소 위치 선정과 주변 분위기 확인용.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <h2>BOHOL PREMIUM FAMILY TRAVEL</h2>
+    <p>6박 7일 가족 휴양 · 고급 리조트 · 섬투어 · 내륙투어 · 광명 출발 맞춤 동선</p>
+    <p>※ 본 페이지는 홍보·상담용 샘플이며, 항공/호텔/투어 금액은 예약 시점에 재확인해야 합니다.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      loadPhotos();
+    });
+
+    function loadPhotos() {
+      if (!google || !google.script || !google.script.run) return;
+
+      google.script.run
+        .withSuccessHandler(function (photos) {
+          if (!photos || !photos.length) return;
+
+          const gallery = document.getElementById('photoGallery');
+          gallery.innerHTML = '';
+
+          photos.forEach(function (p) {
+            const item = document.createElement('a');
+            item.className = 'photo';
+            item.href = p.original || p.url;
+            item.target = '_blank';
+            item.rel = 'noopener';
+
+            item.innerHTML =
+              '<img loading="lazy" src="' + escapeHtml(p.url) + '" alt="' + escapeHtml(p.title) + '">' +
+              '<small>' + escapeHtml(p.title) + ' · ' + escapeHtml(p.source) + '</small>';
+
+            gallery.appendChild(item);
+          });
+        })
+        .withFailureHandler(function (err) {
+          console.log('사진 로딩 실패:', err);
+        })
+        .getBoholPhotos();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+  </script>
+</body>
+</html>
